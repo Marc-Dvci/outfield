@@ -1,0 +1,33 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Outfield</title><meta name='description' content='Where farming stopped in the Sahel, village by village, every season, from free Sentinel-2 imagery.'><style>
+:root { --ink:#1b211f; --muted:#5d6763; --green:#1f4d1a; --rule:#dde3de; --bg:#ffffff; }
+* { box-sizing:border-box; }
+html { background:var(--bg); }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;
+       font-size:17px; line-height:1.6; }
+main { max-width:760px; margin:0 auto; padding:40px 16px 64px 16px; }
+h1 { font-size:2.6rem; color:var(--green); margin:0; letter-spacing:-0.02em; }
+h1 + h2 { font-size:1.3rem; font-weight:500; color:var(--ink); margin:0.2rem 0 1.6rem 0; }
+h2 { color:var(--green); }
+h3 { color:var(--green); font-size:1.25rem; margin:2.2rem 0 0.6rem 0; padding-bottom:0.3rem; border-bottom:1px solid var(--rule); }
+p { margin:0 0 1rem 0; }
+figure { margin:1.2rem 0 1.6rem 0; }
+figure img { width:100%; height:auto; display:block; }
+figcaption { font-size:0.88rem; color:var(--muted); margin-top:0.4rem; }
+footer { max-width:760px; margin:0 auto; padding:0 16px 40px 16px; font-size:0.85rem; color:var(--muted); }
+</style></head><body><main><h1>Outfield</h1>
+<h2>Reading the farmer's work from space</h2>
+<p>Every October, in the conflict-affected Sahel, someone has to decide which villages will run out of food before the next harvest. Surveys cannot reach the places that matter most. Since 2019, WFP's analysts in Mali have filled that gap by hand. They load Sentinel-2 timescans of each village for the current season and for the years before the crisis, and they judge, village by village, whether the fields have shrunk. In 2019 they read 3,166 villages this way and found a pattern no survey had recorded. Around more than a hundred localities, fields that once reached 10 km out were "only cultivated within a neat radius ranging from 500 metres up to 2 kilometres around the village".</p>
+<p>Outfield does that reading automatically, for every village, every season.</p>
+<h3>A field is a human act</h3>
+<p>A satellite sees greenness. In the Sahel, greenness misleads: a field that nobody sowed fills with weeds and turns greener than a field that was sown and weeded. What gives a worked field away is its timing. The bush answers the first rains within days. A sown field stays almost bare for weeks while the millet comes up and the farmer weeds, and it peaks in September.</p>
+<figure><img alt="Season curves" src="figures/curves.png" /><figcaption>Median greenness in 2019 near Gawa, Koro cercle: land farmed that season, and former fields left to the bush 4 km away.</figcaption></figure>
+<p>Outfield samples every 20 m of the landscape every ten days, using every Sentinel-2 orbit so that a cloudy pass on one orbit is filled by the other. A classifier reads each pixel's season curve. It learned from 466 points over 11 seasons in Mali and Burkina Faso, each read twice on the same timescan product WFP's analysts use, and kept only where both readings agreed.</p>
+<h3>What it sees in Mopti</h3>
+<p>WFP named Gawa and Boré as villages where farming had pulled in. Outfield's map of 2017 shows fields all around them; its map of 2019 shows a compact disc of fields, with the bush back where the outer fields used to be.</p>
+<figure><img alt="Gawa and Boré" src="figures/gawa.png" /><figcaption>Share of land farmed per 100 m around Gawa and Boré, 2017 and 2019.</figcaption></figure>
+<p>Measured by distance from Gawa, the land within 1 km went from 0.72 to 0.79 farmed share; the ring 2-3 km out fell by 30%, from 0.53 to 0.37. Bombou, attacked and burned in 2018, lost 60% of the farmed share within its first kilometre. A contracted village keeps its inner fields. An emptied village loses all of them. Outfield tells the two apart.</p>
+<h3>Rain cannot do this</h3>
+<p>The challenge set by ESA Φ-lab, WFP and Save the Children is to separate losses to insecurity from losses to the weather. Outfield carries two layers. One is who farmed, the worked share. The other is how the farmed land grew, its vigour. A drought depresses the second. Insecurity empties the first. A village's inner and outer fields also lie a few kilometres apart and get the same rain: 401 mm from June to September at Gawa in 2019. A loss that strikes the outer ring and spares the inner one is a loss of access.</p>
+<h3>For the people who decide</h3>
+<p>A block of 9,000 km² with 524 villages takes about ten minutes per season on one desktop computer, from open data. The October account arrives in time for the November Cadre Harmonisé, the regional food-security analysis. An August reading, built at the next stage, will flag villages whose outer fields were not sown, two months before harvest. Public layers stay aggregated to commune and cercle; village accounts stay inside the humanitarian partnership.</p>
+<p>In February 2022, Mali's national agriculture directorate asked for WFP's visual reading to be "deployed nationally". Outfield is that deployment, made automatic.</p></main><footer>Outfield · ESA Φ-lab Grand Marathon 2026 · Contains modified Copernicus Sentinel-2 data; CHIRPS rainfall (Climate Hazards Center, UC Santa Barbara).</footer></body></html>

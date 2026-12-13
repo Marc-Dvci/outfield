@@ -1,0 +1,252 @@
+[
+ {
+  "key": "djibo",
+  "title": "Djibo, Burkina Faso",
+  "season": 2023,
+  "base": [
+   2017,
+   2018
+  ],
+  "corners": [
+   [
+    -1.766322,
+    14.198218
+   ],
+   [
+    -1.525421,
+    14.196856
+   ],
+   [
+    -1.526871,
+    13.970883
+   ],
+   [
+    -1.767535,
+    13.972223
+   ]
+  ],
+  "center": [
+   -1.6279,
+   14.1012
+  ],
+  "farmed_base": 0.785,
+  "farmed_season": 0.402,
+  "lost_share_of_base": 0.531,
+  "peak_change_median": 0.406,
+  "size_px": [
+   26,
+   25
+  ],
+  "km": 26.0,
+  "cell_m": 1000
+ },
+ {
+  "key": "diapaga",
+  "title": "Diapaga, Burkina Faso",
+  "season": 2024,
+  "base": [
+   2017,
+   2018
+  ],
+  "corners": [
+   [
+    1.649802,
+    12.20818
+   ],
+   [
+    1.888773,
+    12.209248
+   ],
+   [
+    1.889854,
+    11.947041
+   ],
+   [
+    1.651115,
+    11.945997
+   ]
+  ],
+  "center": [
+   1.7884,
+   12.0731
+  ],
+  "farmed_base": 0.571,
+  "farmed_season": 0.327,
+  "lost_share_of_base": 0.562,
+  "peak_change_median": 0.039,
+  "size_px": [
+   26,
+   29
+  ],
+  "km": 26.0,
+  "cell_m": 1000
+ },
+ {
+  "key": "pama",
+  "title": "Pama, Burkina Faso",
+  "season": 2022,
+  "base": [
+   2017,
+   2018
+  ],
+  "corners": [
+   [
+    0.568961,
+    11.384267
+   ],
+   [
+    0.797921,
+    11.386071
+   ],
+   [
+    0.799913,
+    11.123994
+   ],
+   [
+    0.571159,
+    11.122232
+   ]
+  ],
+  "center": [
+   0.7075,
+   11.2497
+  ],
+  "farmed_base": 0.339,
+  "farmed_season": 0.244,
+  "lost_share_of_base": 0.488,
+  "peak_change_median": -0.017,
+  "size_px": [
+   25,
+   29
+  ],
+  "km": 25.0,
+  "cell_m": 1000
+ },
+ {
+  "key": "darfur",
+  "title": "El Fasher, North Darfur",
+  "season": 2024,
+  "base": [
+   2019,
+   2020,
+   2021,
+   2022
+  ],
+  "corners": [
+   [
+    24.776233,
+    14.191069
+   ],
+   [
+    25.517268,
+    14.196805
+   ],
+   [
+    25.521284,
+    13.564072
+   ],
+   [
+    24.782253,
+    13.558601
+   ]
+  ],
+  "center": [
+   25.15,
+   13.75
+  ],
+  "farmed_base": 0.829,
+  "farmed_season": 0.629,
+  "lost_share_of_base": 0.264,
+  "peak_change_median": 0.278,
+  "size_px": [
+   80,
+   70
+  ],
+  "km": 80.0,
+  "cell_m": 1000
+ },
+ {
+  "key": "kutum",
+  "title": "Kutum, North Darfur",
+  "season": 2025,
+  "base": [
+   2019,
+   2020,
+   2021,
+   2022
+  ],
+  "corners": [
+   [
+    24.397399,
+    14.909921
+   ],
+   [
+    25.047734,
+    14.916394
+   ],
+   [
+    25.052527,
+    14.374219
+   ],
+   [
+    24.403785,
+    14.367992
+   ]
+  ],
+  "center": [
+   24.62,
+   14.62
+  ],
+  "farmed_base": 0.763,
+  "farmed_season": 0.562,
+  "lost_share_of_base": 0.317,
+  "peak_change_median": 0.287,
+  "size_px": [
+   70,
+   60
+  ],
+  "km": 70.0,
+  "cell_m": 1000
+ },
+ {
+  "key": "mauritania",
+  "title": "Southern Mauritania",
+  "season": 2017,
+  "base": [
+   2018,
+   2019
+  ],
+  "corners": [
+   [
+    -13.178937,
+    16.534144
+   ],
+   [
+    -12.751296,
+    16.529973
+   ],
+   [
+    -12.756445,
+    16.078315
+   ],
+   [
+    -13.183109,
+    16.082365
+   ]
+  ],
+  "center": [
+   -12.947,
+   16.306
+  ],
+  "farmed_base": 0.887,
+  "farmed_season": 0.893,
+  "lost_share_of_base": 0.025,
+  "peak_change_median": -0.126,
+  "size_px": [
+   1142,
+   1250
+  ],
+  "km": 45.7,
+  "cell_m": 40
+ }
+]

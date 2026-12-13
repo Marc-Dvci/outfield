@@ -1,33 +1,310 @@
-<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Outfield</title><meta name='description' content='Where farming stopped in the Sahel, village by village, every season, from free Sentinel-2 imagery.'><style>
-:root { --ink:#1b211f; --muted:#5d6763; --green:#1f4d1a; --rule:#dde3de; --bg:#ffffff; }
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Outfield</title><meta name='description' content='Where farming stopped in the Sahel, village by village, every season, from free Sentinel-2 imagery.'><link rel='stylesheet' href='vendor/maplibre-gl.css'><style>
+:root { --ink:#17201c; --muted:#5b6662; --green:#1f4d1a; --lime:#80d65c; --orange:#f47230; --rule:#e2e7e3;
+        --pane:rgba(9,15,13,0.86); --pt:#eef4f0; --pm:#a9b8b0; }
 * { box-sizing:border-box; }
-html { background:var(--bg); }
-body { margin:0; background:var(--bg); color:var(--ink); font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;
-       font-size:17px; line-height:1.6; }
-main { max-width:760px; margin:0 auto; padding:40px 16px 64px 16px; }
-h1 { font-size:2.6rem; color:var(--green); margin:0; letter-spacing:-0.02em; }
-h1 + h2 { font-size:1.3rem; font-weight:500; color:var(--ink); margin:0.2rem 0 1.6rem 0; }
-h2 { color:var(--green); }
-h3 { color:var(--green); font-size:1.25rem; margin:2.2rem 0 0.6rem 0; padding-bottom:0.3rem; border-bottom:1px solid var(--rule); }
-p { margin:0 0 1rem 0; }
-figure { margin:1.2rem 0 1.6rem 0; }
-figure img { width:100%; height:auto; display:block; }
-figcaption { font-size:0.88rem; color:var(--muted); margin-top:0.4rem; }
-footer { max-width:760px; margin:0 auto; padding:0 16px 40px 16px; font-size:0.85rem; color:var(--muted); }
-</style></head><body><main><h1>Outfield</h1>
-<h2>Reading the farmer's work from space</h2>
-<p>Every October, in the conflict-affected Sahel, someone has to decide which villages will run out of food before the next harvest. Surveys cannot reach the places that matter most. Since 2019, WFP's analysts in Mali have filled that gap by hand. They load Sentinel-2 timescans of each village for the current season and for the years before the crisis, and they judge, village by village, whether the fields have shrunk. In 2019 they read 3,166 villages this way and found a pattern no survey could reach. For over one hundred localities, crop fields that once reached up to 10 km out "were only cultivated in 2019 within a neat radius ranging from 500 metres up to 2 kilometres around the village".</p>
-<p>Outfield does that reading automatically, for every village, every season.</p>
-<h3>A field is a human act</h3>
-<p>A satellite sees greenness. In the Sahel, greenness misleads: a field that nobody sowed fills with weeds and turns greener than a field that was sown and weeded. What gives a worked field away is its timing. The bush answers the first rains. A sown field stays almost bare for weeks while the rainfed millet or sorghum comes up and the farmer weeds, and it peaks in September.</p>
-<figure><img alt="Season curves" src="figures/curves.png" /><figcaption>Median greenness in 2019 near Gawa, Koro cercle: land farmed that season, and former fields left to the bush, about 4 km east.</figcaption></figure>
-<p>Outfield samples every 20 m of the landscape every ten days, using every Sentinel-2 orbit so that a cloudy pass on one orbit is filled by the other. A classifier reads each pixel's season curve against the whole landscape's greening that season, so an early or late season moves the reference, not the verdict. It learned from 466 points over 11 seasons in Mali and Burkina Faso, each read twice on the same timescan product WFP's analysts use, and kept only where both readings agreed. Where nothing happened, it rarely flags a loss: in 578 village pairs of seasons with no violent event recorded within 20 km (UCDP), it placed 5.4% in WFP's medium or severe decrease, under a 10% limit set before the count.</p>
-<h3>What it sees in Mopti</h3>
-<p>WFP named Gawa and Boré as villages where farming had pulled in. Outfield's map of 2017 shows fields all around them; its map of 2019 shows a compact disc of fields, with the bush back where the outer fields used to be.</p>
-<figure><img alt="Gawa and Boré" src="figures/gawa.png" /><figcaption>Share of land farmed per 100 m around Gawa and Boré, 2017 and 2019. Dark green: farmed. Pale: bush.</figcaption></figure>
-<p>Measured by distance from Gawa, the land within 1 km went from 0.72 to 0.79 farmed share; the ring 2-3 km out fell by 30%, from 0.53 to 0.37. Around Boré, the ring 3-5 km out lost 20%. Bombou, attacked and burned in 2018, lost 60% of the farmed share within its first kilometre and 42% in the next. A contracted village keeps its inner fields. An emptied village loses even those. Outfield tells the two apart.</p>
-<h3>Rain cannot do this</h3>
-<p>The challenge set by ESA Φ-lab, WFP and Save the Children is to separate losses to insecurity from losses to the weather. Outfield carries two layers. One is who farmed, the worked share. The other is how the farmed land grew, its vigour. A drought depresses the second. Insecurity empties the first. Each distance ring is compared with itself in a baseline season, so its soils cancel. A village's inner and outer fields also lie a few kilometres apart and get the same rain: 401 mm from June to September at Gawa in 2019. A drought lowers every ring. A loss that strikes the outer ring and spares the inner one points to lost access.</p>
-<h3>For the people who decide</h3>
-<p>A block of 8,984 km² with 524 villages takes about ten minutes per season on one desktop computer, from open data. The October account arrives in time for the November Cadre Harmonisé, the regional food-security analysis. An August reading, built at the next stage, will flag villages whose outer fields were not sown, two months before harvest. Public layers stay aggregated to commune and cercle, never to a single village; village accounts, and every contracted or emptied flag, stay inside the humanitarian partnership. The villages named on this page are the 2019 cases WFP named in its public reports.</p>
-<p>In February 2022, Mali's national agriculture directorate wrote of WFP's visual reading: "We appreciate the tool and would like to see it deployed nationally." Outfield is built to answer that request, with the same reading made automatic.</p></main><footer>Outfield · ESA Φ-lab Grand Marathon 2026 · Contains modified Copernicus Sentinel-2 data; CHIRPS rainfall (Climate Hazards Center, UC Santa Barbara); settlement points from OCHA (HDX); conflict events from UCDP GED.</footer></body></html>
+html { background:#fff; scroll-behavior:smooth; }
+body { margin:0; color:var(--ink); font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif; font-size:17px; line-height:1.6; }
+#app { position:relative; height:100vh; min-height:640px; background:#050807; overflow:hidden; }
+#map { position:absolute; inset:0; }
+#pane { position:absolute; top:0; left:0; bottom:0; width:430px; padding:26px 30px 70px 28px; overflow-y:auto;
+        color:var(--pt); background:linear-gradient(90deg, var(--pane) 0%, var(--pane) 78%, rgba(9,15,13,0) 100%);
+        scrollbar-width:thin; scrollbar-color:#3c4a44 transparent; }
+#pane h1 { font-size:2.5rem; margin:0; letter-spacing:-0.02em; line-height:1; color:#fff; }
+#pane .tag { font-size:1.12rem; margin:0.35rem 0 0.7rem 0; color:#fff; }
+#pane p { margin:0 0 0.8rem 0; font-size:0.95rem; color:var(--pt); }
+#pane .m { color:var(--pm); font-size:0.88rem; }
+.tabs { display:flex; gap:18px; margin:1.1rem 0 0.9rem 0; border-bottom:1px solid rgba(255,255,255,0.14); }
+.tabs button { font:inherit; font-size:0.95rem; background:none; border:0; color:var(--pm); padding:6px 0 8px 0;
+               cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; }
+.tabs button.on { color:#fff; border-bottom-color:var(--orange); }
+.seg { display:inline-flex; gap:6px; margin:0.2rem 0 0.8rem 0; }
+.seg button { font:inherit; font-size:0.88rem; padding:4px 14px; border-radius:999px; border:1px solid rgba(255,255,255,0.25);
+              background:transparent; color:var(--pt); cursor:pointer; }
+.seg button.on { background:var(--orange); border-color:var(--orange); color:#fff; }
+.big { font-size:2.6rem; font-weight:700; line-height:1; color:var(--orange); letter-spacing:-0.02em; margin-top:0.3rem; }
+.bigl { font-size:0.88rem; color:var(--pm); margin:0.25rem 0 0.8rem 0; }
+.dist h3 { margin:0.4rem 0 0 0; font-size:1.3rem; color:#fff; }
+.kv { display:flex; gap:18px; margin:0.6rem 0 0.4rem 0; }
+.kv div { flex:1; } .kv b { display:block; font-size:1.1rem; color:#fff; } .kv span { font-size:0.8rem; color:var(--pm); }
+.list { margin:0.6rem 0 0 0; padding:0; list-style:none; }
+.list li { display:flex; justify-content:space-between; gap:10px; padding:5px 0; border-bottom:1px solid rgba(255,255,255,0.07);
+           font-size:0.9rem; cursor:pointer; }
+.list li:hover { color:#fff; } .list li b { color:var(--orange); font-variant-numeric:tabular-nums; }
+.cases { margin:0.3rem 0 0 0; padding:0; list-style:none; }
+.cases li { padding:9px 0 10px 0; border-bottom:1px solid rgba(255,255,255,0.08); cursor:pointer; }
+.cases li b { display:block; color:#fff; font-size:1rem; font-weight:600; }
+.cases li span { color:var(--pm); font-size:0.86rem; }
+.cases li:hover b { color:var(--orange); }
+.back { font:inherit; font-size:0.85rem; color:var(--pm); background:none; border:0; padding:0; cursor:pointer; margin-bottom:0.6rem; }
+.lg { display:flex; flex-direction:column; gap:4px; margin:0.4rem 0 0.9rem 0; font-size:0.84rem; color:var(--pt); }
+.lg i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:8px; vertical-align:-1px; }
+.ramp { display:flex; align-items:center; gap:8px; font-size:0.8rem; color:var(--pm); margin:0.2rem 0 0.8rem 0; }
+.ramp i { flex:0 0 150px; height:9px; border-radius:5px; background:linear-gradient(90deg,#fde7d9,#f8a877,#f47230,#b8431a,#6e2209); }
+#pane img.fig { width:100%; background:#fff; border-radius:6px; padding:6px; margin:0.2rem 0 0.8rem 0; }
+a.dl { color:var(--lime); font-size:0.88rem; }
+.hint { position:absolute; left:50%; bottom:16px; transform:translateX(-50%); color:#fff; font-size:0.85rem; opacity:0.85;
+        text-decoration:none; text-shadow:0 1px 6px #000; }
+.mk { display:flex; align-items:center; gap:6px; cursor:pointer; color:#fff; font-size:13px; font-weight:600;
+      text-shadow:0 1px 4px #000, 0 0 2px #000; white-space:nowrap; }
+.mk i { width:12px; height:12px; border-radius:50%; background:var(--orange); box-shadow:0 0 0 3px rgba(244,114,48,0.35); }
+.maplibregl-ctrl-attrib { font-size:10px; }
+main { max-width:860px; margin:0 auto; padding:40px 22px 60px 22px; }
+main h2 { color:var(--green); font-size:1.7rem; margin:2.6rem 0 0.5rem 0; letter-spacing:-0.01em; line-height:1.2; }
+main p { margin:0 0 1rem 0; }
+.nums { display:flex; flex-wrap:wrap; gap:24px 40px; margin:0.6rem 0 0.4rem 0; }
+.nums div { flex:1 1 220px; } .nums b { display:block; font-size:2.4rem; line-height:1.05; letter-spacing:-0.02em; }
+.nums span { color:var(--muted); font-size:0.92rem; display:block; margin-top:0.3rem; }
+figure { margin:1.1rem 0 1.4rem 0; } figure img { width:100%; height:auto; display:block; }
+figcaption { font-size:0.88rem; color:var(--muted); margin-top:0.45rem; }
+blockquote { margin:0 0 1.2rem 0; padding-left:16px; border-left:3px solid var(--green); font-size:1.06rem; }
+blockquote span { display:block; font-size:0.86rem; color:var(--muted); margin-top:0.3rem; }
+.src { font-size:0.86rem; color:var(--muted); }
+table { border-collapse:collapse; width:100%; font-size:0.95rem; margin:0.6rem 0 1rem 0; }
+td, th { text-align:left; padding:7px 8px; border-bottom:1px solid var(--rule); vertical-align:top; } th { color:var(--green); }
+main a { color:var(--green); }
+footer { max-width:860px; margin:0 auto; padding:0 22px 44px 22px; font-size:0.82rem; color:var(--muted); }
+@media (max-width:760px) {
+  #pane { top:auto; height:58vh; width:100%; padding:18px 18px 60px 18px;
+          background:linear-gradient(0deg, var(--pane) 0%, var(--pane) 86%, rgba(9,15,13,0) 100%); }
+  #pane h1 { font-size:1.9rem; } .hint { display:none; }
+}
+</style></head><body>
+<div id="app"><div id="map"></div>
+<div id="pane">
+  <h1>Outfield</h1>
+  <div class="tag">Where farming stopped, village by village, every season.</div>
+  <p>Outfield reads every Sentinel-2 image of the season and measures, around every village, how much land was farmed
+  against the village's own past. Greenness cannot tell a drought from abandonment. The act of farming can.</p>
+  <div class="tabs"><button data-t="acct" class="on">Season account</button><button data-t="case">Evidence on the ground</button></div>
+  <div id="t-acct">
+    <div class="seg" id="yrs"><button data-y="25" class="on">2025</button><button data-y="24">2024</button></div>
+    <div class="ramp"><span>0</span><i></i><span>100% of villages</span></div>
+    <p class="m">Share of each district's villages whose farmed land fell by a quarter or more against 2017-2018:
+    1,081 villages in 85 districts of central Mali, Burkina Faso and western Niger, all those of one 10 km cell drawn at
+    random in each district.</p>
+    <p id="acc-line"></p>
+    <div id="dist"></div>
+    <ul class="list" id="top"></ul>
+    <p style="margin-top:0.9rem"><a class="dl" href="outfield_district_account_2024_2025.csv" download>Download the district account (CSV)</a></p>
+  </div>
+  <div id="t-case" style="display:none"><div id="case"></div></div>
+</div>
+<a class="hint" href="#more">Method and results ↓</a>
+</div>
+<main id="more">
+  <h2 style="margin-top:0.6rem">What Outfield found</h2>
+  <div class="nums">
+    <div><b style="color:#f47230">4.1×</b><span>Villages hit by deadly violence before the harvest lost a quarter or more of their farmed land 4.1 times as often as calm villages in the same areas. Greenness barely moved.</span></div>
+    <div><b style="color:#257de0">1/10</b><span>of the farmed land lost around those villages is explained by the season's weather: they lost 20%, where the weather accounts for 2%.</span></div>
+    <div><b style="color:#1f4d1a">2.6%</b><span>of 1,842 villages flagged in 11 droughts and floods across six countries, where a greenness monitor flagged 12.8%.</span></div>
+  </div>
+
+  <h2>Greenness cannot tell a drought from abandonment</h2>
+  <p>Drought monitors read greenness. In the Sahel, greenness misleads twice. A drought browns fields that were sown and
+  worked. An abandoned field fills with weeds and bush and can turn greener than a field that was sown and weeded.</p>
+  <p>What gives a worked field away is its timing. The bush answers the first rains. A sown field stays almost bare for
+  weeks while the millet or sorghum comes up and the farmer weeds; it peaks in September and is left as bare, cleared
+  soil after the harvest.</p>
+  <figure><img src="figures/curves.png" alt="Season curves near Gawa, Mali"><figcaption>Median greening in 2019 near Gawa,
+  Mali: land farmed that season, and former fields left to the bush about 4 km east.</figcaption></figure>
+  <p>Outfield combines every Sentinel-2 image of the season, from every orbit, into ten-day steps at 20 m, and reads each
+  pixel against the rest of its landscape in the same season. A classifier calls each pixel farmed or not. It learned
+  from 10,272 points on sub-metre images taken after the harvest in 13 countries, each read by two vision models that
+  agreed. At the 1,675 points of 2021, ESA WorldCereal's active-cropland layer, the closest global product, finds 34%
+  of the farmed ones; Outfield, made for the Sahel, finds 68% at the same false rate of 14%, each country read by a
+  model that never saw it. Around each village, Outfield measures the farmed share of the land in rings out to 10 km and compares it
+  with two reference seasons of the same village, so soils and habits cancel. A village is flagged when the farmed
+  share within 2 km, or from 2 to 5 km, falls by 25% or more.</p>
+
+  <h2>Tested against what happened</h2>
+  <p>I compared Outfield with two greenness monitors: an NDVI anomaly, the signal drought monitors use, and an NDVI anomaly
+  corrected for the season's rain. Each is set to flag the same share of calm villages as Outfield in the development
+  seasons (7.8%). The references are records Outfield did not produce: conflict events from UCDP, Copernicus
+  EMS analysts' village classes, Yale HRL's reports on Darfur, and documented droughts and floods. I chose Outfield's
+  settings on Nigeria, Darfur, the blockaded towns and eight of the droughts and floods, then fixed them and read the
+  violence test and the last three droughts, where Outfield flags 3.8% of 160 villages and greenness 6.9%.</p>
+  <figure><img src="figures/headline.png" alt="Share of villages flagged in every case"><figcaption>Share of villages
+  flagged in each case. Droughts and floods move greenness and leave Outfield quiet; villages that lost their farming
+  move Outfield and leave greenness quiet.</figcaption></figure>
+  <p>The clearest test uses 777 villages of Burkina Faso, Mali and Niger from 2022 to 2025, drawn and read only after
+  Outfield's settings were fixed. Where UCDP recorded a deadly attack at an exact location within 2 km before the harvest, Outfield flags 33% of villages, against
+  8% of calm villages in the same areas (no event within 20 km since October 2016), and 43% after attacks that killed five
+  or more. Losses of half the farmed land or
+  more hit 15% of these villages and 0.6% of the calm ones. Greenness flags 5% against 4%.</p>
+  <figure><img src="figures/violence.png" alt="Villages flagged by deaths nearby"><figcaption>Villages of Burkina Faso, Mali
+  and Niger, 2022-2025, by the deaths UCDP recorded within 2 km between 1 January and 31 August of the season.</figcaption></figure>
+  <p>Outfield also follows the analysts of the Copernicus Emergency Management Service, who classed the cropland change of
+  each village in north-west Nigeria from 2017 to 2021 by eye. Outfield flags 59% of the 118 villages they saw
+  decrease significantly, 51% of all 237 they saw decrease, and 8% of the 2,556 they saw unchanged. The
+  size of a loss tells how sure a flag is: the analysts saw cropland decrease in 60% of the villages where Outfield
+  measures a loss of 40% or more, in 30% for losses of 25 to 40%, and in 6% where it measures none.</p>
+  <figure><img src="figures/nigeria.png" alt="North-west Nigeria by analysts' class"><figcaption>North-west Nigeria, 2017
+  to 2021: share of villages flagged, by the class Copernicus EMS analysts gave each village (number of villages).</figcaption></figure>
+  <p>In Darfur, Outfield flags 20 of the 29 villages Yale HRL and NASA Harvest classed as no longer farmed in
+  2024 and none of the 8 farmed as before, while peak greenness around them rose 40%. In Kutum, in 2025, it
+  flags 10 of the 14 communities razed in October 2024. Around 6 of 10 blockaded towns of Burkina
+  Faso, it shows farming pulled in towards the town, as WFP described for central Mali in 2019.</p>
+
+  <h2>Conflict apart from climate</h2>
+  <p>For every village and season, Outfield computes the farmed land to expect from the weather alone. A model taught on
+  6,573 calm village-seasons reads when the rains started, the rain of each month, the dry spells and the end of the
+  rains, and gives the change in farmed land such a season brings. Each village is predicted by a model that never saw its
+  1-degree square. Calm villages of the same areas then serve as neighbours under the same markets, pests and prices. What a village loses
+  beyond both points to conflict and access.</p>
+  <figure><img src="figures/cause.png" alt="Farmed land lost and the loss the weather explains; villages flagged by distance to a deadly event"><figcaption>Left:
+  farmed land lost within 5 km of the village, and the loss the season's weather explains. Right: villages of the 2024 and
+  2025 accounts flagged, by distance to the nearest deadly event of the season or the two before (UCDP).</figcaption></figure>
+  <p>Villages hit by violence lost 20% of their farmed land where the weather explains 2%; calm villages of the same
+  areas lost 3% where it explains 1%. The gap that remains is 16 points (95% interval 10 to 22).
+  The 183 villages flagged in 2025 lost 41% of their farmed land on average, and the weather explains 4%.</p>
+
+  <h2>The season account</h2>
+  <p>The account gives, for every district, the share of its villages whose farmed land fell, the median change, the change
+  the weather explains, and the season's rain. It reads the same 1,081 villages of 85 districts in 2024 and 2025 (admin level 2: cercles in Mali, provinces in
+  Burkina Faso, departments in Niger) of central Mali, Burkina Faso and western Niger.
+  In 2025, 29 districts had a quarter or more of their villages flagged. Villages with violence recorded within 20 km were
+  flagged 3.4 times as often as calm villages, and 91% of the flagged villages had normal rain (at least 90%
+  of their 2017-2018 June-September rain). Districts where UCDP recorded 50 or more conflict deaths that year had 42%
+  of their villages flagged; districts with none, 6%. The loss persists: 76 of the 114 villages flagged in
+  2024 were flagged again in 2025, 66 of them with violence recorded nearby.</p>
+
+  <h2>A flag before the harvest</h2>
+  <p>An early alarm reads the season only up to 10 August, 31 August and 10 September, with three small models and
+  their own thresholds, a loss of 60% or more. Among the villages that end the season flagged, 55%
+  had already raised the alarm by 10 September, while 8.5% of calm villages raised it. In the violence test, six
+  alarms in ten were confirmed at the end of the season. Each check returns one
+  flag per village: an event, not an image.</p>
+
+  <h2>What partners receive</h2>
+  <table>
+    <tr><th>When</th><th>What</th><th>Decision it feeds</th></tr>
+    <tr><td>10 September</td><td>The early alarm: villages where farming has not started</td><td>Anticipatory action before the harvest; early input to the November Cadre Harmonisé</td></tr>
+    <tr><td>January</td><td>The full season account per village and district, read on the post-harvest images</td><td>The March Cadre Harmonisé update; targeting for the lean season</td></tr>
+    <tr><td>Each season</td><td>District layers, seasons side by side</td><td>Recovery tracking</td></tr>
+  </table>
+  <p>A map of abandoned land can point to people who were cut off, or to land that others may claim. The public therefore
+  sees districts, and places that public reports have already described, as 1 km cells, after the season. No district is shown
+  on fewer than five villages. National cells work with the district account. Village names and coordinates go only to
+  humanitarian partners, under their data-sharing terms.</p>
+
+  <h2>What WFP's partners asked for</h2>
+  <p>WFP and its partners read cropland change by eye around villages that surveys cannot reach, in two-week workshops each
+  October. In 2022 they covered six regions of Mali, 6,484 localities in Niger and about 12,000 villages in Burkina Faso. In
+  May 2023 WFP published what its partners in Mali want from the next version.</p>
+  <table>
+    <tr><th style="width:52%">What they said</th><th>What Outfield gives</th></tr>
+    <tr><td>“Distinguish cropland change due to drought from change due to conflict”</td><td>For every village, the part of the loss the season's weather explains</td></tr>
+    <tr><td>“automating the analysis workflow”</td><td>Every village read without an operator</td></tr>
+    <tr><td>“it was stressful to complete the analysis in the couple of weeks prior to the Cadre Harmonisé”</td><td>A first flag on 10 September</td></tr>
+    <tr><td>“Add a validation method”</td><td>777 villages read after the settings were fixed, 3,615 villages set against Copernicus analysts, and a confidence on every flag</td></tr>
+    <tr><td>“a friendly user interface”</td><td>This map, the district account and its download</td></tr>
+  </table>
+  <p class="src">WFP Regional Bureau for Western Africa, <a href="https://wfp.tind.io/record/129892">Cropland Change Detection
+  Analysis in Mali: Lessons Learned and Good Practices</a>, May 2023.</p>
+  <blockquote>“We appreciate the tool and would like to see it deployed nationally.”<span>Direction Nationale de
+  l'Agriculture, Mali, on WFP's reading, February 2022</span></blockquote>
+  <p>Outfield is built by Marc Donovici for the ESA Φ-lab Grand Marathon 2026.</p>
+</main>
+<footer>Contains modified Copernicus Sentinel-2 data. Basemap: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0).
+Labels © OpenStreetMap contributors. Rainfall: CHIRPS (Climate Hazards Center, UC Santa Barbara). Settlements: OCHA (HDX).
+Conflict events: UCDP GED. Benchmark: ESA WorldCereal 2021 (CC BY 4.0). Districts: geoBoundaries. Sub-metre imagery for training labels: Esri World Imagery Wayback.
+References: Yale HRL, NASA Harvest, Copernicus EMS, WFP, ACAPS, FEWS NET, Amnesty International. Map: MapLibre GL JS.</footer>
+<script src='vendor/maplibre-gl.js'></script><script>
+const CASES = [{"key": "djibo", "title": "Djibo, Burkina Faso", "season": 2023, "big": "58%", "bigl": "of the farmed land 3 to 10 km out, lost in 2023", "text": "“In Djibo and several other localities, armed groups have prohibited residents from farming their lands … outside of the town's perimeter” (Amnesty International, 2023). Between 3 and 10 km from town, farmed land fell 58%; within 1 km it rose 33%. Within the box, 53% of the land farmed in 2017-2018 lay unworked in 2023. Greenness rose: the abandoned fields went to weeds.", "rings": true, "corners": [[-1.766322, 14.198218], [-1.525421, 14.196856], [-1.526871, 13.970883], [-1.767535, 13.972223]], "center": [-1.6279, 14.1012], "base": [2017, 2018], "cell_m": 1000, "zoom": 10.6}, {"key": "diapaga", "title": "Diapaga, Burkina Faso", "season": 2024, "big": "74%", "bigl": "of the farmed land 3 to 10 km out, lost in 2024", "text": "Under blockade since early 2024 (FEWS NET). Farming crowded in around the town. Between 3 and 10 km from town, farmed land fell 74%; within 1 km it rose 89%. Within the box, 56% of the land farmed in 2017-2018 lay unworked in 2024.", "rings": true, "corners": [[1.649802, 12.20818], [1.888773, 12.209248], [1.889854, 11.947041], [1.651115, 11.945997]], "center": [1.7884, 12.0731], "base": [2017, 2018], "cell_m": 1000, "zoom": 10.6}, {"key": "pama", "title": "Pama, Burkina Faso", "season": 2022, "big": "54%", "bigl": "of the farmed land 3 to 10 km out, lost in 2022", "text": "Armed groups restrict access to farmland (ACAPS). Between 3 and 10 km from town, farmed land fell 54%; within 1 km it rose 52%. Within the box, 49% of the land farmed in 2017-2018 lay unworked in 2022.", "rings": true, "corners": [[0.568961, 11.384267], [0.797921, 11.386071], [0.799913, 11.123994], [0.571159, 11.122232]], "center": [0.7075, 11.2497], "base": [2017, 2018], "cell_m": 1000, "zoom": 10.6}, {"key": "darfur", "title": "Villages around El Fasher, Sudan", "season": 2024, "big": "20 of 29", "bigl": "villages Yale HRL classed as no longer farmed, flagged by Outfield", "text": "Yale HRL and NASA Harvest classed 29 villages as no longer farmed in 2024. Outfield flags 20 of them, and none of the 8 villages farmed as before. Around the same villages, peak greenness rose 40%. A greenness monitor flags none of them.", "corners": [[24.776233, 14.191069], [25.517268, 14.196805], [25.521284, 13.564072], [24.782253, 13.558601]], "center": [25.15, 13.75], "base": [2019, 2020, 2021, 2022], "cell_m": 1000, "zoom": 9.3}, {"key": "kutum", "title": "Kutum, North Darfur", "season": 2025, "big": "10 of 14", "bigl": "communities razed in October 2024, flagged in 2025", "text": "Yale HRL documented the burning of communities in Kutum locality in October 2024. In the next season, Outfield flags 10 of the 14 communities. Peak greenness around them rose 32%, and a greenness monitor flags none of them.", "corners": [[24.397399, 14.909921], [25.047734, 14.916394], [25.052527, 14.374219], [24.403785, 14.367992]], "center": [24.62, 14.62], "base": [2019, 2020, 2021, 2022], "cell_m": 1000, "zoom": 9.3}, {"key": "mauritania", "title": "Southern Mauritania, drought", "season": 2017, "big": "0", "bigl": "of 43 villages flagged by Outfield; greenness flags 77%", "text": "A long dry spell from early July 2017 withered the rain-fed crops. A greenness monitor flags 77% of the villages. Outfield flags none: the fields were sown and worked (89% of the land farmed in 2018-2019, 89% in 2017; the reference seasons follow the drought year). The drought shows as browner fields, not lost ones.", "corners": [[-13.178937, 16.534144], [-12.751296, 16.529973], [-12.756445, 16.078315], [-13.183109, 16.082365]], "center": [-12.947, 16.306], "base": [2018, 2019], "cell_m": 40, "zoom": 9.3}, {"key": "nigeria", "title": "North-west Nigeria, against Copernicus analysts", "season": 2021, "big": "59%", "bigl": "of the 118 villages the analysts saw decrease significantly, flagged", "text": "Copernicus EMS analysts classed the cropland change of each village from 2017 to 2021 by eye. Outfield flags 59% of the 118 villages they saw decrease significantly, 51% of all 237 they saw decrease, and 8% of the 2,556 they saw unchanged. Greenness flags 1% of the first and 6% of the last.", "img": "figures/nigeria.png", "center": [6.6, 12.2], "zoom": 6.2}, {"key": "violence", "title": "Villages hit by deadly violence, 2022-2025", "season": "2022-25", "big": "4.1×", "bigl": "as often as calm villages of the same areas", "text": "777 villages of Burkina Faso, Mali and Niger. Where UCDP recorded a deadly attack at an exact location within 2 km before the harvest, Outfield flags 33% of villages, against 8% of calm villages in the same areas; 43% after attacks that killed five or more. Greenness: 5% against 4%. These villages were drawn and read only after Outfield's settings were fixed.", "img": "figures/violence.png", "center": [-1.2, 13.6], "zoom": 5.4, "marker": false}, {"key": "weather", "title": "What the weather explains", "season": "2022-25", "big": "1/10", "bigl": "of the farmed land lost around the villages hit by violence", "text": "A model taught on 6,573 calm village-seasons gives the farmed land to expect from a season's rain alone. Villages hit by violence lost 20% of their farmed land where the weather explains 2%. Calm villages of the same areas lost 3% where it explains 1%.", "img": "figures/loss.png", "center": [-1.2, 13.6], "zoom": 5.4, "marker": false}], ACC = {"top": {"24": [{"district": "Mopti", "country": "Mali", "share": 1.0}, {"district": "Torodi", "country": "Niger", "share": 1.0}, {"district": "Soum", "country": "Burkina Faso", "share": 1.0}, {"district": "Tominian", "country": "Mali", "share": 1.0}, {"district": "Sanmatenga", "country": "Burkina Faso", "share": 0.909}, {"district": "Bérmo", "country": "Niger", "share": 0.9}, {"district": "Oudalan", "country": "Burkina Faso", "share": 0.846}, {"district": "Tenenkou", "country": "Mali", "share": 0.667}, {"district": "Macina", "country": "Mali", "share": 0.571}, {"district": "Gourma", "country": "Burkina Faso", "share": 0.467}, {"district": "Seno", "country": "Burkina Faso", "share": 0.417}, {"district": "Kompienga", "country": "Burkina Faso", "share": 0.4}], "25": [{"district": "Oudalan", "country": "Burkina Faso", "share": 1.0}, {"district": "Kossi", "country": "Burkina Faso", "share": 1.0}, {"district": "Torodi", "country": "Niger", "share": 1.0}, {"district": "Bandiagara", "country": "Mali", "share": 1.0}, {"district": "Soum", "country": "Burkina Faso", "share": 1.0}, {"district": "Sourou", "country": "Burkina Faso", "share": 1.0}, {"district": "Tenenkou", "country": "Mali", "share": 1.0}, {"district": "Dogondoutchi", "country": "Niger", "share": 0.929}, {"district": "Banibangou", "country": "Niger", "share": 0.9}, {"district": "Bagaroua", "country": "Niger", "share": 0.875}, {"district": "Macina", "country": "Mali", "share": 0.857}, {"district": "Tanout", "country": "Niger", "share": 0.654}]}, "line": {"24": "In 2024, 14 of the 85 districts had a quarter or more of their villages flagged. Villages with violence recorded within 20 km were flagged 5.2 times as often as calm villages, and 100% of the flagged villages had normal rain.", "25": "In 2025, 29 of the 85 districts had a quarter or more of their villages flagged. Villages with violence recorded within 20 km were flagged 3.4 times as often as calm villages, and 91% of the flagged villages had normal rain. 76 of the 114 villages flagged in 2024 were flagged again."}};
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const map = new maplibregl.Map({ container:'map', center:[14,9], zoom:1.35, minZoom:1, maxZoom:14,
+  cooperativeGestures:true, attributionControl:{compact:true},
+  style:{ version:8, projection:{type:'globe'},
+    sky:{ 'atmosphere-blend':['interpolate',['linear'],['zoom'],0,1,5,1,7,0] },
+    sources:{
+      s2:{ type:'raster', tileSize:256, maxzoom:14,
+           tiles:['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg'],
+           attribution:'<a href="https://s2maps.eu">Sentinel-2 cloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016)' },
+      lab:{ type:'raster', tileSize:256, maxzoom:14,
+           tiles:['https://tiles.maps.eox.at/wmts/1.0.0/overlay_3857/default/g/{z}/{y}/{x}.png'],
+           attribution:'Labels © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, rendered by EOX' },
+      dist:{ type:'geojson', data:'districts.geojson', attribution:'Districts: geoBoundaries' } },
+    layers:[ { id:'s2', type:'raster', source:'s2', paint:{ 'raster-saturation':['interpolate',['linear'],['zoom'],5,-0.5,9,-0.25], 'raster-brightness-max':['interpolate',['linear'],['zoom'],5,0.78,9,0.92] } } ] } });
+map.addControl(new maplibregl.NavigationControl({showCompass:false}), 'top-right');
+let year='25', hover=null, cur=null, view='farm';
+const ramp = ['interpolate',['linear'],['coalesce',['get','s25'],0],0,'#fde7d9',0.25,'#f8a877',0.5,'#f47230',0.75,'#b8431a',1,'#6e2209'];
+function fillFor(y){ const r=JSON.parse(JSON.stringify(ramp)); r[2][1][1]='s'+y; return r; }
+map.on('load', () => {
+  map.addLayer({ id:'dfill', type:'fill', source:'dist', paint:{ 'fill-color':fillFor(year),
+     'fill-opacity':['case',['boolean',['feature-state','hover'],false],0.92,0.74] } });
+  map.addLayer({ id:'dline', type:'line', source:'dist', paint:{ 'line-color':'#ffffff', 'line-width':
+     ['case',['boolean',['feature-state','hover'],false],2.2,0.5], 'line-opacity':0.8 } });
+  CASES.forEach(c => { if(!c.corners) return;
+    ['farm','green'].forEach(k => { map.addSource(c.key+'_'+k, { type:'image', url:'cases/'+c.key+'_'+k+'.png', coordinates:c.corners });
+      map.addLayer({ id:c.key+'_'+k, type:'raster', source:c.key+'_'+k, layout:{visibility:'none'},
+        paint:{ 'raster-opacity':0.9, 'raster-resampling':'nearest', 'raster-fade-duration':0 } }); }); });
+  map.addSource('rings', { type:'geojson', data:{type:'FeatureCollection',features:[]} });
+  map.addLayer({ id:'rings', type:'line', source:'rings', paint:{ 'line-color':'#ffffff', 'line-width':1.4, 'line-dasharray':[3,2] } });
+  map.addLayer({ id:'lab', type:'raster', source:'lab', paint:{ 'raster-opacity':0.9 } });
+  map.on('mousemove','dfill', e => { if(cur) return; const f=e.features[0]; if(hover!==null) map.setFeatureState({source:'dist',id:hover},{hover:false});
+    hover=f.id; map.setFeatureState({source:'dist',id:hover},{hover:true}); map.getCanvas().style.cursor='pointer'; showDist(f.properties); });
+  map.on('mouseleave','dfill', () => { if(hover!==null) map.setFeatureState({source:'dist',id:hover},{hover:false}); hover=null; map.getCanvas().style.cursor=''; });
+  map.on('click','dfill', e => { if(cur) return; tab('acct'); showDist(e.features[0].properties); });
+  CASES.filter(c => c.marker !== false).forEach(c => { const el=document.createElement('div'); el.className='mk'; el.innerHTML='<i></i>'+c.title.split(',')[0];
+    el.addEventListener('click', ev => { ev.stopPropagation(); openCase(c.key); });
+    el.dataset.lng=c.center[0]; el.dataset.lat=c.center[1];
+    new maplibregl.Marker({element:el, anchor:'left'}).setLngLat(c.center).addTo(map); });
+  map.on('render', () => { const edge = innerWidth<760 ? -1 : 445; document.querySelectorAll('.mk').forEach(m => {
+    if(m.dataset.off==='1') return; const x = map.project([+m.dataset.lng, +m.dataset.lat]).x; m.style.visibility = x < edge ? 'hidden' : ''; }); });
+  const go = () => map.flyTo({ center:[2.2,13.4], zoom: innerWidth<760 ? 4.3 : 5.15, duration: reduce?0:7000, essential:true, curve:1.5 });
+  setTimeout(go, reduce?0:900);
+});
+function f(x){ return (x>0?'+':x<0?'−':'')+Math.abs(Math.round(x*100))+'%'; }
+function showDist(p){ const s=p['s'+year]; if(s===undefined) return;
+  document.getElementById('dist').innerHTML = '<div class="dist"><h3>'+p.name+'</h3><div class="m">'+p.country+', season 20'+year+'</div>'+
+   '<div class="big">'+Math.round(s*100)+'%</div><div class="bigl">of its '+p['n'+year]+' villages lost a quarter or more of their farmed land</div>'+
+   '<div class="kv"><div><b>'+f(p['f'+year])+'</b><span>median change in farmed land</span></div><div><b>'+f(p['w'+year])+'</b><span>change the weather explains</span></div><div><b>'+f(p['r'+year])+'</b><span>June-September rain</span></div></div>'+
+   '<div class="m">Against 2017-2018.</div></div>'; }
+function topList(){ const fs=(map.getSource('dist')&&map.querySourceFeatures('dist'))||[]; const seen={}, rows=[];
+  ACC.top[year].forEach(r => rows.push(r));
+  document.getElementById('top').innerHTML = rows.map(r => '<li data-n="'+r.district+'"><span>'+r.district+' <span class="m">'+r.country+'</span></span><b>'+Math.round(r.share*100)+'%</b></li>').join('');
+  document.querySelectorAll('#top li').forEach(li => li.addEventListener('click', () => zoomDistrict(li.dataset.n))); }
+function zoomDistrict(name){ fetch('districts.geojson').then(r=>r.json()).then(g => { const ft=g.features.find(x=>x.properties.name===name); if(!ft) return;
+  let b=[[180,90],[-180,-90]]; const walk=c=>{ if(typeof c[0]==='number'){ b[0][0]=Math.min(b[0][0],c[0]); b[0][1]=Math.min(b[0][1],c[1]); b[1][0]=Math.max(b[1][0],c[0]); b[1][1]=Math.max(b[1][1],c[1]); } else c.forEach(walk); };
+  walk(ft.geometry.coordinates); map.fitBounds(b,{padding:{left:innerWidth<760?40:470,right:60,top:60,bottom:60},duration:reduce?0:2500});
+  if(hover!==null) map.setFeatureState({source:'dist',id:hover},{hover:false}); hover=ft.id; map.setFeatureState({source:'dist',id:hover},{hover:true}); showDist(ft.properties); }); }
+function setYear(y){ year=y; if(map.getLayer('dfill')) map.setPaintProperty('dfill','fill-color',fillFor(y));
+  document.querySelectorAll('#yrs button').forEach(b=>b.classList.toggle('on',b.dataset.y===y));
+  document.getElementById('acc-line').innerHTML = ACC.line[y]; topList(); document.getElementById('dist').innerHTML=''; }
+function tab(t){ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.getElementById('t-acct').style.display = t==='acct'?'':'none'; document.getElementById('t-case').style.display = t==='case'?'':'none';
+  if(t==='acct') closeCase(true); }
+function circle(c,km){ const pts=[]; for(let i=0;i<=72;i++){ const a=i/72*2*Math.PI; pts.push([c[0]+km/(111.32*Math.cos(c[1]*Math.PI/180))*Math.cos(a), c[1]+km/110.57*Math.sin(a)]); } return pts; }
+function layers(){ if(!map.getLayer('dfill')) return; CASES.forEach(c => { if(!c.corners) return; ['farm','green'].forEach(k => map.setLayoutProperty(c.key+'_'+k,'visibility', cur===c.key && view===k ? 'visible':'none')); }); }
+function marks(on){ document.querySelectorAll('.mk').forEach(m => { m.dataset.off = on ? '0' : '1'; m.style.display = on ? '' : 'none'; }); }
+function openCase(key){ tab('case'); const c=CASES.find(x=>x.key===key); cur=key; view='farm'; marks(!c.corners);
+  map.setPaintProperty('dfill','fill-opacity', c.corners?0:0.74); map.setPaintProperty('dline','line-opacity', c.corners?0.25:0.8);
+  const ring = c.rings ? [3,10].map(km => ({type:'Feature',geometry:{type:'LineString',coordinates:circle(c.center,km)}})) : [];
+  map.getSource('rings').setData({type:'FeatureCollection',features:ring}); layers();
+  const base = c.base ? c.base[0]+'-'+c.base[c.base.length-1] : '';
+  let h = '<button class="back" onclick="tab(\'case\'); closeCase()">← All cases</button><h3 style="margin:0;color:#fff;font-size:1.3rem">'+c.title+'</h3>'+
+    '<div class="m">Season '+c.season+(base?', against '+base:'')+'</div><div class="big">'+c.big+'</div><div class="bigl">'+c.bigl+'</div>';
+  if(c.corners){ h += '<div class="seg" id="views"><button data-v="farm" class="on">What Outfield sees</button><button data-v="green">What greenness sees</button></div><div id="lg"></div>'; }
+  if(c.img){ h += '<img class="fig" src="'+c.img+'" alt="">'; }
+  h += '<p>'+c.text+'</p>'; if(c.rings) h += '<p class="m">Dashed circles: 3 km and 10 km from the town centre.</p>';
+  document.getElementById('case').innerHTML = h; legend(c, base);
+  document.querySelectorAll('#views button').forEach(b => b.addEventListener('click', () => { view=b.dataset.v;
+    document.querySelectorAll('#views button').forEach(x=>x.classList.toggle('on',x===b)); layers(); legend(c, base); }));
+  map.flyTo({ center:c.center, zoom: c.zoom - (innerWidth<760?1:0), padding:{left:innerWidth<760?0:430}, duration: reduce?0:4500, essential:true }); }
+function legend(c, base){ const el=document.getElementById('lg'); if(!el) return; const s=c.season;
+  if(c.cell_m>=1000){ el.innerHTML = view==='farm' ? '<div class="lg"><span><i style="background:#f47230"></i>Half or more of the '+base+' farmland not farmed in '+s+'</span><span><i style="background:rgba(244,114,48,0.55)"></i>A quarter to half</span><span><i style="background:#4f6bed"></i>Farming held</span><span class="m">1 km cells</span></div>'
+    : '<div class="lg"><span><i style="background:#2ecc71"></i>8% or more greener in '+s+' than in '+base+'</span><span><i style="background:#964b1e"></i>8% or more browner</span><span class="m">1 km cells</span></div>'; return; }
+  el.innerHTML = view==='farm' ? '<div class="lg"><span><i style="background:#f47230"></i>Farmed in '+base+', not in '+s+'</span><span><i style="background:#4f6bed"></i>Farmed in both</span><span><i style="background:#b07cff"></i>Farmed only in '+s+'</span></div>'
+   : '<div class="lg"><span><i style="background:#2ecc71"></i>8% or more greener in '+s+' than in '+base+'</span><span><i style="background:#964b1e"></i>8% or more browner</span></div>'; }
+function closeCase(silent){ cur=null; marks(true); layers(); map.getSource('rings') && map.getSource('rings').setData({type:'FeatureCollection',features:[]});
+  if(map.getLayer('dfill')){ map.setPaintProperty('dfill','fill-opacity',['case',['boolean',['feature-state','hover'],false],0.92,0.74]); map.setPaintProperty('dline','line-opacity',0.8); }
+  document.getElementById('case').innerHTML = CASELIST;
+  document.querySelectorAll('.cases li').forEach(li => li.addEventListener('click', () => openCase(li.dataset.k)));
+  if(!silent) map.flyTo({ center:[2.2,13.4], zoom: innerWidth<760?4.3:5.15, duration: reduce?0:3000, essential:true }); }
+const CASELIST = '<p class="m">Places documented in public reports. Conflict areas are shown in 1 km cells. Switch between what greenness sees and what Outfield sees.</p><ul class="cases">' +
+  CASES.map(c => '<li data-k="'+c.key+'"><b>'+c.title+'</b><span>'+c.big+' '+c.bigl+'</span></li>').join('') + '</ul>';
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { tab(b.dataset.t); if(b.dataset.t==='case') closeCase(true); }));
+document.querySelectorAll('#yrs button').forEach(b => b.addEventListener('click', () => setYear(b.dataset.y)));
+document.getElementById('case').innerHTML = CASELIST;
+map.on('load', () => { closeCase(true); tab('acct'); setYear('25'); });
+</script></body></html>

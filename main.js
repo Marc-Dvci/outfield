@@ -1,5 +1,5 @@
 // Outfield, main page: the hero pair, the towns, the season, the charts and the explorer.
-import { baseStyle, DATES, reduced, ease, webgl, circle, feature, collection } from './lib/geo.js?v=2fa9d316'
+import { baseStyle, DATES, reduced, ease, webgl, softWave, circle, feature, collection } from './lib/geo.js?v=56c7beee'
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
 const D = JSON.parse($('#data').textContent)
@@ -70,16 +70,8 @@ void main() { float x = texture(a, q).r, y = texture(b, q).r, m = smoothstep(.02
   let ready = false, pos = -1, soft = null
   // without 3D graphics: the same colours, computed here on a half-size picture
   async function software() {
-    const n = cv.cloneNode(); n.width = 750; n.height = 552; cv.replaceWith(n); cv = n
-    const c = n.getContext('2d', { willReadFrequently: true }), A = [], N = n.width * n.height, K = [[.33, .22, .15], [.71, .53, .32], [.70, .70, .34], [.33, .58, .26], [.06, .33, .19]], at = [.04, .16, .31, .52, .78]
-    for (const f of D.wave.files) { const im = await createImageBitmap(await (await fetch(f)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); c.clearRect(0, 0, n.width, n.height); c.drawImage(im, 0, 0, n.width, n.height); im.close()
-      const d = c.getImageData(0, 0, n.width, n.height).data, r = new Uint8Array(N); for (let j = 0; j < N; j++) r[j] = d[4 * j]; A.push(r) }
-    const lut = new Uint32Array(1021) // value x 4 -> opaque ABGR
-    for (let j = 0; j <= 1020; j++) { const v = j / 1020 * 1.02 - .06; let k = 0; while (k < 3 && v > at[k + 1]) k++; let t = Math.max(0, Math.min(1, (v - at[k]) / (at[k + 1] - at[k]))); if (!k) t = t * t * (3 - 2 * t)
-      const [r, g, b] = [0, 1, 2].map(z => Math.round(255 * (K[k][z] + (K[k + 1][z] - K[k][z]) * t))); lut[j] = (255 << 24 | b << 16 | g << 8 | r) >>> 0 }
-    const img = c.createImageData(n.width, n.height), out = new Uint32Array(img.data.buffer)
-    soft = (i, f) => { const a = A[i], b = A[i + 1], g = Math.round(f * 256), h = 256 - g; for (let j = 0; j < N; j++) out[j] = a[j] > 11 && b[j] > 11 ? lut[(a[j] * h + b[j] * g) >> 6] : 0; c.putImageData(img, 0, 0) }
-    ready = true; pos = -1; tick()
+    const w = await softWave(D.wave.files); w.canvas.id = cv.id; w.canvas.setAttribute('role', 'img'); w.canvas.setAttribute('aria-label', cv.getAttribute('aria-label')); cv.replaceWith(w.canvas); cv = w.canvas
+    soft = w.paint; ready = true; pos = -1; tick()
   }
   if (gl) cv.addEventListener('webglcontextlost', () => { ready = false; software() }, { once: true })
   const draw = p => {

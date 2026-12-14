@@ -83,3 +83,6 @@ body.story #story { opacity:1; } body.story #modes, body.story #key, body.story 
 }
 #totals.calm .lead b { color:var(--kept2); } #list .ls.ok { color:var(--kept2); }
 #stop { position:fixed; inset:0; z-index:30; background:var(--ground); display:grid; place-items:end start; } #stop video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; } #stop > div { position:relative; width:100%; padding:140px clamp(22px,5vw,64px) 48px; background:linear-gradient(0deg, rgba(8,16,13,.96) 45%, rgba(8,16,13,0)); } #stop b { font-size:2rem; font-weight:760; letter-spacing:-.02em; } #stop p { max-width:640px; margin:8px 0 18px; color:var(--soft); font-size:1.02rem; line-height:1.5; } #stop .go { display:flex; gap:22px; align-items:center; } #stop button { padding:10px 20px; border-radius:99px; background:var(--ink); color:#0a1410; font-weight:640; } #stop a { color:var(--ink); }
+#stop small { display:block; color:var(--faint); font-size:.82rem; margin:-8px 0 18px; }
+#flatnote { position:fixed; right:18px; bottom:10px; font-size:.78rem; color:var(--faint); z-index:3; } #flatnote button { color:var(--soft); font-weight:620; text-decoration:underline; text-underline-offset:3px; } body.sel #flatnote { display:none; }
+@media (max-width:820px) { #flatnote { right:auto; left:18px; bottom:6px; } }

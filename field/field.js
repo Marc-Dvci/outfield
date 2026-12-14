@@ -1,5 +1,6 @@
 // Outfield, Field view: every village and every field of a country, before and now.
-import { webgl, baseStyle, Columns, Wave, Gate, Pack, packProtocol, unlock, decrypt, inflate, circle, feature, collection, DATES, LOSS, reduced, ease } from '../lib/geo.js?v=2fa9d316'
+import { FlatMap } from '../lib/flat.js?v=56c7beee'
+import { webgl, grab, baseStyle, Columns, Wave, Gate, Pack, packProtocol, unlock, decrypt, inflate, circle, feature, collection, DATES, LOSS, reduced, ease } from '../lib/geo.js?v=56c7beee'
 
 const $ = id => document.getElementById(id), B = document.body
 const D = 'data/'
@@ -7,16 +8,12 @@ const nf = new Intl.NumberFormat('en-GB'), pct = x => `${Math.round(Math.abs(x) 
 const round = x => x >= 20000 ? Math.round(x / 1000) * 1000 : x >= 1000 ? Math.round(x / 100) * 100 : x >= 100 ? Math.round(x / 10) * 10 : Math.round(x)
 const sig = x => x >= 1e6 ? (x / 1e6).toFixed(1) + ' million' : nf.format(round(x))
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
-const json = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json() }
+const json = async u => (await grab(u)).json()
 const params = () => Object.fromEntries(new URLSearchParams(location.hash.slice(1)))
 const wait = ms => new Promise(r => setTimeout(r, ms))
 const small = () => innerWidth <= 820
 const D0 = ms => reduced ? 0 : ms
 
-if (!webgl) {
-  noMap('This map needs 3D graphics, and the browser has them off at the moment. Close every window of the browser and open it again, or use another browser. In Chrome and Edge, graphics acceleration must be on in Settings, System.')
-  await new Promise(() => 0) // nothing below can run
-}
 const CFG = await json(D + 'config.json')
 let V = [], CUR = null, STORY = [], AREA = null, SHARP = {} // SHARP: the 10 m places, sealed with the country
 let sel = -1, shown = [], limit = 60, look = 'fields', mode = 'loss', storyRun = 0
@@ -28,7 +25,7 @@ async function open(code) {
   let d, key = null, meta, read = f => json(D + f)
   if (code) {
     key = await unlock(code, await json(D + CFG.country.keys))
-    const get = async f => JSON.parse(new TextDecoder().decode(await inflate(await decrypt(key, await (await fetch(D + f)).arrayBuffer()))))
+    const get = async f => JSON.parse(new TextDecoder().decode(await inflate(await decrypt(key, await (await grab(D + f)).arrayBuffer()))))
     d = await get(CFG.country.villages); meta = await get(CFG.country.cls); AREA = CFG.country; read = get
   } else { d = await json(D + CFG.open.villages); meta = await json(D + CFG.open.cls); AREA = CFG.open }
   const c = d.cols
@@ -60,11 +57,22 @@ Object.assign(style.sources, {
 const Z = (...s) => ['interpolate', ['linear'], ['zoom'], ...s]
 const sat = { 'raster-brightness-max': Z(6, 0.6, 9, 0.8, 10.5, 1), 'raster-saturation': Z(6, -0.3, 10, 0.08), 'raster-contrast': 0.06, 'raster-fade-duration': 250 }
 const fld = { 'raster-opacity': Z(8.8, 0, 10.2, 1), 'raster-fade-duration': 200 }
-const map = new maplibregl.Map({ container: 'map', style, center: [-1.2, 8], zoom: small() ? 1.2 : 2.1, minZoom: 1.5, maxZoom: 15.4, maxPitch: 70,
-  attributionControl: { compact: true }, canvasContextAttributes: { antialias: true } })
-map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right')
+const OPT = { container: 'map', style, center: [-1.2, 8], zoom: small() ? 1.2 : 2.1, minZoom: 1.5, maxZoom: 15.4, maxPitch: 70, attributionControl: { compact: true } }
+const KEY = 'outfield-flat', memo = v => { try { return v === undefined ? sessionStorage.getItem(KEY) : v ? sessionStorage.setItem(KEY, v) : sessionStorage.removeItem(KEY) } catch { return null } }
+// 3D; if the graphics card refuses, 3D without smoothing; else the same map flat, on a plain canvas
+const map = (() => {
+  if (webgl && !memo()) for (const o of [{ canvasContextAttributes: { antialias: true } }, { canvasContextAttributes: { antialias: false, powerPreference: 'default' }, pixelRatio: 1 }])
+    try { return new maplibregl.Map({ ...OPT, ...o }) } catch (e) { console.warn('3D map:', String(e.message).slice(0, 200)); $('map').replaceChildren(); $('map').removeAttribute('class') }
+  return new FlatMap({ ...OPT, center: [-1.2, 12.3], zoom: 5, minZoom: 4.6 }, swipe)
+})()
+if (map.flat) {
+  B.classList.add('flat')
+  for (const t of STORY) t.say = t.say.replace('Each column is a village. The taller it stands, the more', 'Each dot is a village. The larger and redder it is, the more').replace('Each column', 'Each dot')
+  const n = document.createElement('div'); n.id = 'flatnote'; n.innerHTML = 'Flat map: this browser has 3D graphics off. <button>Try 3D</button>'; n.querySelector('button').onclick = () => { memo(''); location.reload() }; B.append(n)
+}
+map.addControl(map.flat ? null : new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right')
 map.on('error', e => console.warn(e.error && e.error.message))
-map.on('webglcontextlost', () => { window.READY = false; noMap('The graphics card stopped answering and the map closed. Try again to open it at the same place.') })
+map.on('webglcontextlost', () => { memo('1'); location.reload() }) // the graphics card stopped answering: come back flat, at the same village
 await new Promise(r => map.once('load', r))
 const L = l => map.addLayer(l)
 const HALO = { 'text-color': '#fff', 'text-halo-color': 'rgba(8,16,13,.85)', 'text-halo-width': 1.5 }, SEMI = { 'text-font': ['Archivo SemiBold'] }
@@ -429,4 +437,4 @@ B.classList.remove('loading'); setX(.5)
 Object.assign(window, { map, cols, wave, of: { swipe, V, select, play, setMode, setT, setX, setLook, home, stop: stopStory } })
 const v0 = params().v
 if (v0 !== undefined && V[v0]) { apply(); select(+v0, { ms: 5200 }) } else { home(5200); await wait(D0(2700)); apply(true) }
-window.READY = true; document.getElementById('stop')?.remove()
+window.READY = true

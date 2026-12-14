@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outfield, Field view</title>
+<meta name="description" content="Every village and every field of a country, before and now: where farming stopped, how much land, how many people, and the fields themselves on the satellite.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../vendor/maplibre-gl.css">
+<link rel="stylesheet" href="../lib/base.css">
+<link rel="stylesheet" href="field.css">
+</head>
+<body class="loading">
+<div id="map" aria-label="Map"></div>
+<div id="veil"></div>
+
+<aside id="left">
+  <a class="brand" href="../">Outfield</a>
+  <div id="head">
+    <h1 id="where">Burkina Faso</h1>
+    <div class="when"><span id="season">2025 season</span><span id="against"> against 2017-2018</span></div>
+  </div>
+  <div id="totals" hidden>
+    <div class="lead"><b id="t-n" class="num wide">0</b><span id="t-l">villages lost a quarter or more of their farmland</span></div>
+    <dl>
+      <div><dd id="t-p" class="num">0</dd><dt>people live there</dt></div>
+      <div><dd id="t-h" class="num">0</dd><dt>ha of cereal land no longer farmed</dt></div>
+      <div><dd id="t-f" class="num">0</dd><dt>people it would feed for a year</dt></div>
+      <div><dd id="t-w" class="num">0</dd><dt>of the loss explained by the weather</dt></div>
+    </dl>
+  </div>
+  <div id="filters" hidden>
+    <div class="f-h"><span>Farmland lost</span><b id="thr" class="num">25% or more</b></div>
+    <div id="hist"><svg viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"></svg><input id="loss" type="range" min="0" max="95" step="5" value="25" aria-label="Smallest loss shown, percent"></div>
+    <div class="chips" id="chips">
+      <button data-f="alarm" title="The early alarm raised this village on 10 September or before">Seen by 10 September</button>
+      <button data-f="weather" title="A quarter or more of the farmland lost beyond what the season's weather explains">Beyond the weather</button>
+      <button data-f="p1" title="Outer fields, 2 to 5 km, down by a quarter or more while the land within 2 km held">Outer fields lost, core held</button>
+      <button data-f="p2" title="Half or more of the farmland lost both within 2 km and from 2 to 5 km">Farming gone all around</button>
+    </div>
+  </div>
+  <div id="rank" hidden>
+    <div class="r-h"><select id="prov" aria-label="Province"></select>
+      <select id="order" aria-label="Order"><option value="people">Most people first</option><option value="loss">Largest loss first</option><option value="ha">Most hectares first</option></select></div>
+    <ol id="list"></ol>
+    <div class="r-f"><button id="more">Show more</button><button id="csv">Download the list</button></div>
+  </div>
+  <form id="gate" hidden>
+    <p>This area is open to everyone. The whole country opens with an access code.</p>
+    <div><input id="code" placeholder="Access code" autocomplete="off" spellcheck="false" aria-label="Access code"><button type="submit">Open</button></div>
+    <p id="gate-msg" role="status"></p>
+  </form>
+</aside>
+
+<div id="top">
+  <div id="find"><input id="q" placeholder="Find a village" autocomplete="off" spellcheck="false" aria-label="Find a village"><ul id="hits"></ul></div>
+  <button id="play" class="pill"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg><span>Play the story</span></button>
+</div>
+
+<div id="modes" class="seg" role="tablist">
+  <button data-m="loss" class="on">Farmland lost</button><button data-m="season">The season</button>
+</div>
+<div id="time" hidden>
+  <button id="t-play" aria-label="Play the season"><svg width="11" height="12" viewBox="0 0 11 12"><path d="M0 0l11 6-11 6z" fill="currentColor"/></svg></button>
+  <div class="t-b"><b id="t-date" class="num">21 May</b><span id="t-note"></span></div>
+  <input id="t-r" type="range" min="0" max="19" step="0.01" value="0" aria-label="Date">
+</div>
+
+<div id="swipe" hidden><i></i><button aria-label="Drag to compare the two seasons"><svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M6 1L1 6l5 5M16 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><span class="l">Before<small>2018</small></span><span class="r">Now<small>2025</small></span></div>
+<div id="look" class="seg" hidden><button data-v="fields" class="on">Fields on satellite</button><button data-v="sat">Satellite only</button></div>
+<div id="key" hidden><span><i style="background:var(--kept)"></i>farmed</span><span><i style="background:var(--loss)"></i>farmed before, not now</span><span><i style="background:var(--new)"></i>farmed only now</span></div>
+
+<aside id="card" aria-live="polite"></aside>
+<div id="tip"></div>
+<div id="story"><p></p><i></i></div>
+<div id="boot"><div><b class="wide">Outfield</b><span id="boot-l">Opening the map</span><i></i></div></div>
+<script src="../vendor/maplibre-gl.js"></script>
+<script type="module" src="field.js"></script>
+</body>
+</html>

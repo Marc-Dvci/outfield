@@ -1,0 +1,19 @@
+/* Outfield: shared type, colour and controls */
+@font-face { font-family:'Archivo'; src:url('../vendor/archivo.woff2') format('woff2'); font-weight:380 800; font-stretch:88% 125%; font-display:swap; }
+@font-face { font-family:'Archivo SemiBold'; src:url('../vendor/archivo.woff2') format('woff2'); font-weight:380 800; font-stretch:88% 125%; font-display:swap; }
+:root { --ground:#08100d; --ink:#f1f7f3; --soft:#b4c4bb; --faint:#80938a; --hair:rgba(223,238,230,.13);
+  --loss:#f47230; --loss2:#ff9a63; --kept:#5f7dff; --kept2:#a4b6ff; --new:#c08bff; --lime:#a5e07c; }
+* { box-sizing:border-box; }
+html { background:var(--ground); -webkit-text-size-adjust:100%; }
+body { margin:0; color:var(--ink); font-family:'Archivo','Segoe UI',Arial,sans-serif; font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased; }
+button, input, select { font:inherit; color:inherit; }
+button { background:none; border:0; padding:0; cursor:pointer; }
+:focus-visible { outline:2px solid var(--lime); outline-offset:3px; border-radius:3px; }
+.num { font-variant-numeric:tabular-nums; }
+.wide { font-stretch:118%; }
+.maplibregl-map { font:12px 'Archivo',sans-serif; }
+.maplibregl-ctrl-attrib { background:rgba(8,16,13,.55)!important; color:var(--faint); font-size:10.5px; } .maplibregl-ctrl-attrib a { color:var(--soft)!important; }
+.maplibregl-ctrl-attrib-button { filter:invert(.8); }
+.maplibregl-ctrl-group { background:rgba(8,16,13,.6)!important; box-shadow:none!important; border-radius:20px!important; overflow:hidden; }
+.maplibregl-ctrl-group button { width:36px!important; height:36px!important; } .maplibregl-ctrl-group button+button { border-top:1px solid var(--hair)!important; }
+.maplibregl-ctrl-group button span { filter:invert(.92); }

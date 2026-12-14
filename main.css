@@ -99,3 +99,8 @@ footer { padding:64px 0 60px; color:var(--faint); font-size:.84rem; line-height:
 }
 @media (max-width:560px) { .ask div { grid-template-columns:1fr; } .bignum { grid-template-columns:1fr; } .disc .nm { font-size:.95rem; } .disc .nm b { font-size:1.15rem; } }
 @media (prefers-reduced-motion:reduce) { .reveal { opacity:1; transform:none; transition:none; } html { scroll-behavior:auto; } .disc .old { transition:none; } }
+/* the explorer without 3D graphics */
+svg.flat { position:absolute; inset:90px 40px 60px 470px; width:calc(100% - 510px); height:calc(100% - 150px); } svg.flat path { stroke:#08100d; stroke-width:2; cursor:pointer; } svg.flat path.on { stroke:#fff; stroke-width:4; } svg.flat g { cursor:pointer; } svg.flat circle { fill:#fff; stroke:rgba(8,16,13,.6); stroke-width:6; } svg.flat text { fill:#fff; font-size:27px; font-weight:640; paint-order:stroke; stroke:rgba(8,16,13,.8); stroke-width:6px; }
+.flatpic { position:absolute; left:calc(50% + 215px); top:53%; transform:translate(-50%,-50%); width:min(66vh, calc(100% - 540px)); image-rendering:pixelated; background:#131d18; } .flatpic[hidden] { display:none; }
+.lost { position:absolute; inset:0; display:grid; place-content:center; justify-items:center; gap:14px; background:rgba(8,16,13,.88); z-index:2; padding-left:min(440px, 30vw); text-align:center; } .lost p { margin:0; } .lost button { padding:9px 18px; border-radius:99px; background:var(--ink); color:#0a1410; font-weight:640; }
+@media (max-width:980px) { svg.flat { inset:80px 12px 10px; width:calc(100% - 24px); height:calc(100% - 90px); } svg.flat text { font-size:52px; } svg.flat circle { r:15px; } .flatpic { left:50%; top:56%; width:min(44vh, 88%); } .lost { padding-left:0; } }

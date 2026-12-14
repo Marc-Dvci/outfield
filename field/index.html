@@ -7,8 +7,8 @@
 <meta name="description" content="Every village and every field of a country, before and now: where farming stopped, how much land, how many people, and the fields themselves on the satellite.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../vendor/maplibre-gl.css">
-<link rel="stylesheet" href="../lib/base.css">
-<link rel="stylesheet" href="field.css">
+<link rel="stylesheet" href="../lib/base.css?v=2fa9d316">
+<link rel="stylesheet" href="field.css?v=2fa9d316">
 </head>
 <body class="loading">
 <div id="map" aria-label="Map"></div>
@@ -74,7 +74,17 @@
 <div id="tip"></div>
 <div id="story"><p></p><i></i></div>
 <div id="boot"><div><b class="wide">Outfield</b><span id="boot-l">Opening the map</span><i></i></div></div>
+<script>
+// The map needs 3D graphics. If it cannot start, say so and show what it looks like.
+window.noMap = function (why) {
+  if (window.READY || document.getElementById('stop')) return
+  var s = document.createElement('div'); s.id = 'stop'
+  s.innerHTML = '<video src="../img/field.mp4" poster="../img/field.webp" autoplay muted loop playsinline></video><div><b class="wide">Outfield</b><p></p><div class="go"><button>Try again</button><a href="../">Back to the main page</a></div></div>'
+  s.querySelector('p').textContent = why; s.querySelector('button').onclick = function () { location.reload() }; document.body.appendChild(s)
+}
+addEventListener('error', function (e) { if (!e.target || e.target === window || e.target.tagName === 'SCRIPT') noMap('The map could not start. Check the connection, then try again.') }, true)
+</script>
 <script src="../vendor/maplibre-gl.js"></script>
-<script type="module" src="field.js"></script>
+<script type="module" src="field.js?v=2fa9d316"></script>
 </body>
 </html>

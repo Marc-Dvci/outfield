@@ -1,5 +1,5 @@
 // Outfield, Field view: every village and every field of a country, before and now.
-import { baseStyle, Columns, Wave, Gate, Pack, packProtocol, unlock, decrypt, inflate, circle, feature, collection, DATES, LOSS, reduced, ease } from '../lib/geo.js'
+import { webgl, baseStyle, Columns, Wave, Gate, Pack, packProtocol, unlock, decrypt, inflate, circle, feature, collection, DATES, LOSS, reduced, ease } from '../lib/geo.js?v=2fa9d316'
 
 const $ = id => document.getElementById(id), B = document.body
 const D = 'data/'
@@ -13,6 +13,10 @@ const wait = ms => new Promise(r => setTimeout(r, ms))
 const small = () => innerWidth <= 820
 const D0 = ms => reduced ? 0 : ms
 
+if (!webgl) {
+  noMap('This map needs 3D graphics, and the browser has them off at the moment. Close every window of the browser and open it again, or use another browser. In Chrome and Edge, graphics acceleration must be on in Settings, System.')
+  await new Promise(() => 0) // nothing below can run
+}
 const CFG = await json(D + 'config.json')
 let V = [], CUR = null, STORY = [], AREA = null, SHARP = {} // SHARP: the 10 m places, sealed with the country
 let sel = -1, shown = [], limit = 60, look = 'fields', mode = 'loss', storyRun = 0
@@ -60,6 +64,7 @@ const map = new maplibregl.Map({ container: 'map', style, center: [-1.2, 8], zoo
   attributionControl: { compact: true }, canvasContextAttributes: { antialias: true } })
 map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right')
 map.on('error', e => console.warn(e.error && e.error.message))
+map.on('webglcontextlost', () => { window.READY = false; noMap('The graphics card stopped answering and the map closed. Try again to open it at the same place.') })
 await new Promise(r => map.once('load', r))
 const L = l => map.addLayer(l)
 const HALO = { 'text-color': '#fff', 'text-halo-color': 'rgba(8,16,13,.85)', 'text-halo-width': 1.5 }, SEMI = { 'text-font': ['Archivo SemiBold'] }
@@ -424,4 +429,4 @@ B.classList.remove('loading'); setX(.5)
 Object.assign(window, { map, cols, wave, of: { swipe, V, select, play, setMode, setT, setX, setLook, home, stop: stopStory } })
 const v0 = params().v
 if (v0 !== undefined && V[v0]) { apply(); select(+v0, { ms: 5200 }) } else { home(5200); await wait(D0(2700)); apply(true) }
-window.READY = true
+window.READY = true; document.getElementById('stop')?.remove()

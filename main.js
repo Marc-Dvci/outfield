@@ -1,5 +1,5 @@
 // Outfield, main page: the hero pair, the towns, the season, the charts and the explorer.
-import { baseStyle, DATES, reduced, ease, circle, feature, collection } from './lib/geo.js'
+import { baseStyle, DATES, reduced, ease, webgl, circle, feature, collection } from './lib/geo.js?v=2fa9d316'
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
 const D = JSON.parse($('#data').textContent)
@@ -53,8 +53,10 @@ $$('.cmp').forEach(c => {
 
 // ---------------------------------------------------------------- the season, driven by the scroll
 {
-  const sec = $('#season'), cv = $('#wave'), gl = cv.getContext('webgl2', { premultipliedAlpha: true, antialias: false })
-  const prog = (() => {
+  const sec = $('#season')
+  let cv = $('#wave')
+  const gl = webgl ? cv.getContext('webgl2', { premultipliedAlpha: true, antialias: false }) : null
+  const prog = gl && (() => {
     const p = gl.createProgram(), sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o) }
     sh(gl.VERTEX_SHADER, `#version 300 es\nout vec2 q; void main(){ vec2 p = vec2(gl_VertexID & 1, gl_VertexID >> 1); q = vec2(p.x, 1.0 - p.y); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`)
     sh(gl.FRAGMENT_SHADER, `#version 300 es
@@ -64,16 +66,33 @@ vec3 ramp(float v) { vec3 k0 = vec3(.33,.22,.15), k1 = vec3(.71,.53,.32), k2 = v
 void main() { float x = texture(a, q).r, y = texture(b, q).r, m = smoothstep(.02, .07, min(x, y)); o = vec4(ramp(mix(x, y, f) * 1.02 - .06), 1.) * m; }`)
     gl.linkProgram(p); return p
   })()
-  const u = n => gl.getUniformLocation(prog, n), tex = []
-  let ready = false, pos = -1
+  const u = n => gl.getUniformLocation(prog, n), tex = [] // graphics card
+  let ready = false, pos = -1, soft = null
+  // without 3D graphics: the same colours, computed here on a half-size picture
+  async function software() {
+    const n = cv.cloneNode(); n.width = 750; n.height = 552; cv.replaceWith(n); cv = n
+    const c = n.getContext('2d', { willReadFrequently: true }), A = [], N = n.width * n.height, K = [[.33, .22, .15], [.71, .53, .32], [.70, .70, .34], [.33, .58, .26], [.06, .33, .19]], at = [.04, .16, .31, .52, .78]
+    for (const f of D.wave.files) { const im = await createImageBitmap(await (await fetch(f)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); c.clearRect(0, 0, n.width, n.height); c.drawImage(im, 0, 0, n.width, n.height); im.close()
+      const d = c.getImageData(0, 0, n.width, n.height).data, r = new Uint8Array(N); for (let j = 0; j < N; j++) r[j] = d[4 * j]; A.push(r) }
+    const lut = new Uint32Array(1021) // value x 4 -> opaque ABGR
+    for (let j = 0; j <= 1020; j++) { const v = j / 1020 * 1.02 - .06; let k = 0; while (k < 3 && v > at[k + 1]) k++; let t = Math.max(0, Math.min(1, (v - at[k]) / (at[k + 1] - at[k]))); if (!k) t = t * t * (3 - 2 * t)
+      const [r, g, b] = [0, 1, 2].map(z => Math.round(255 * (K[k][z] + (K[k + 1][z] - K[k][z]) * t))); lut[j] = (255 << 24 | b << 16 | g << 8 | r) >>> 0 }
+    const img = c.createImageData(n.width, n.height), out = new Uint32Array(img.data.buffer)
+    soft = (i, f) => { const a = A[i], b = A[i + 1], g = Math.round(f * 256), h = 256 - g; for (let j = 0; j < N; j++) out[j] = a[j] > 11 && b[j] > 11 ? lut[(a[j] * h + b[j] * g) >> 6] : 0; c.putImageData(img, 0, 0) }
+    ready = true; pos = -1; tick()
+  }
+  if (gl) cv.addEventListener('webglcontextlost', () => { ready = false; software() }, { once: true })
   const draw = p => {
     if (!ready) return
-    const q = Math.max(0, Math.min(18.999, p)), i = Math.floor(q); gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(prog)
+    const q = Math.max(0, Math.min(18.999, p)), i = Math.floor(q); if (soft) return soft(i, q - i)
+    gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(prog)
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex[i]); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[i + 1]); gl.uniform1i(u('a'), 0); gl.uniform1i(u('b'), 1); gl.uniform1f(u('f'), q - i); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
   }
   seen(sec, async () => {
+    if (!gl) return software()
     await Promise.all(D.wave.files.map(async (f, i) => { const im = await createImageBitmap(await (await fetch(f)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }), t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, im)
       for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); tex[i] = t; if (!i) { cv.width = im.width; cv.height = im.height } }))
+    if (gl.isContextLost()) return
     ready = true; pos = -1; tick()
   }, '100% 0px')
   // the two kinds of land
@@ -135,12 +154,34 @@ $$('[data-bars]').forEach(svg => {
 })
 
 // ---------------------------------------------------------------- the explorer
+// The explorer without 3D graphics: the districts as a flat drawing that answers the same calls as the globe.
+function flatMap(box, on) {
+  const X = lon => (lon + 7.2) * 100, Y = lat => (16.8 - lat) * 103, svg = document.createElementNS(NS, 'svg'), hooks = {}; let G = null, P = {}, year = '25'
+  svg.setAttribute('viewBox', '0 0 1700 620'); svg.classList.add('flat'); box.append(svg)
+  const ramp = v => { const S = [[0, [53, 81, 74]], [.12, [109, 95, 76]], [.25, [176, 105, 63]], [.5, [244, 114, 48]], [1, [255, 61, 20]]]; let k = 0; while (k < 3 && v > S[k + 1][0]) k++; const t = (v - S[k][0]) / (S[k + 1][0] - S[k][0]); return `rgb(${S[k][1].map((a, i) => Math.round(a + (S[k + 1][1][i] - a) * Math.max(0, Math.min(1, t))))})` }
+  const paint = () => { if (G) for (const f of G.features) { const v = f.properties['s' + year], e = P[f.id]; e.style.display = v === undefined ? 'none' : ''; if (v !== undefined) e.setAttribute('fill', ramp(v)) } }
+  fetch('districts.geojson').then(r => r.json()).then(g => {
+    G = g; const ring = r => 'M' + r.map(([x, y]) => `${X(x).toFixed(1)} ${Y(y).toFixed(1)}`).join('L') + 'Z'
+    svg.innerHTML = g.features.map(f => `<path data-i="${f.id}" d="${(f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).flat().map(ring).join('')}"/>`).join('') +
+      D.cases.filter(c => c.marker !== false && c.center[0] > -7 && c.center[0] < 10).map(c => `<g data-k="${c.key}" transform="translate(${X(c.center[0])} ${Y(c.center[1])})"><circle r="9"/><text x="17" y="8">${c.title.split(',')[0]}</text></g>`).join('')
+    for (const e of svg.querySelectorAll('path')) P[e.dataset.i] = e
+    const pick = e => { const p = e.target.closest('path'); if (p) on.district(G.features.find(f => String(f.id) === p.dataset.i)) }
+    svg.addEventListener('pointerover', pick); svg.addEventListener('click', e => { const c = e.target.closest('g'); c ? on.place(c.dataset.k) : pick(e) }); paint()
+  })
+  const pic = document.createElement('img'); pic.className = 'flatpic'; pic.hidden = true; pic.alt = ''; box.append(pic)
+  return { on() {}, flyTo() {}, getLayer: () => null, getSource: () => ({ setData() {} }), setPaintProperty() {}, setLayoutProperty() {}, cameraForBounds: () => ({}),
+    setFeatureState: ({ id }, s) => { const e = P[id]; if (e) { e.classList.toggle('on', s.hover); if (s.hover) e.parentNode.insertBefore(e, svg.querySelector('g')) } },
+    year: y => { year = y; paint() }, picture: f => { pic.hidden = !f; svg.style.visibility = f ? 'hidden' : ''; if (f) pic.src = f } }
+}
 function explorer() {
   const CASES = D.cases, ACC = D.acc, small = () => innerWidth < 980
-  const style = baseStyle('')
+  const style = webgl ? baseStyle('') : { sources: {} }
   style.sources.dist = { type: 'geojson', data: 'districts.geojson', attribution: 'Districts: geoBoundaries' }
-  const map = window.map = new maplibregl.Map({ container: 'map', center: [8, 4], zoom: 1.7, minZoom: 1, maxZoom: 14, maxPitch: 65, cooperativeGestures: true, attributionControl: { compact: true }, style, canvasContextAttributes: { antialias: true } })
-  map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right')
+  const map = window.map = !webgl ? flatMap($('#map'), { district: f => { if (!cur) { tab('acct'); point(f) } }, place: k => openCase(k) }) : new maplibregl.Map({ container: 'map', center: [8, 4], zoom: 1.7, minZoom: 1, maxZoom: 14, maxPitch: 65, cooperativeGestures: true, attributionControl: { compact: true }, style, canvasContextAttributes: { antialias: true } })
+  if (webgl) {
+    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right')
+    map.on('webglcontextlost', () => { const m = document.createElement('div'); m.className = 'lost'; m.innerHTML = '<p>The graphics card stopped answering and the map closed.</p><button>Open it again</button>'; m.querySelector('button').onclick = () => { location.hash = 'explore'; location.reload() }; $('#map').append(m) })
+  }
   let year = '25', hover = null, cur = null, view = 'farm', G = null
   const s = () => ['coalesce', ['get', 's' + year], 0], hot = ['boolean', ['feature-state', 'hover'], false]
   const col = () => ['interpolate', ['linear'], s(), 0, '#35514a', .12, '#6d5f4c', .25, '#b0693f', .5, '#f47230', 1, '#ff3d14'], height = () => ['interpolate', ['linear'], ['zoom'], 5, ['+', 2500, ['*', 95000, s()]], 8, ['+', 600, ['*', 20000, s()]]]
@@ -166,9 +207,9 @@ function explorer() {
   function show(p) { const v = p['s' + year]; if (v === undefined) return; $('#dist').innerHTML = `<h3>${p.name}</h3><div class="m">${p.country}, 20${year} season</div><div class="big">${pct(v)}</div><div class="bigl">of its ${p['n' + year]} villages lost a quarter or more of their farmland</div><div class="kv"><div><b>${sgn(p['f' + year])}</b><span>median change in farmed land</span></div><div><b>${sgn(p['w' + year])}</b><span>change the weather explains</span></div><div><b>${sgn(p['r' + year])}</b><span>June to September rain</span></div></div>` }
   function list() { $('#top').innerHTML = ACC.top[year].map(r => `<li data-n="${r.district}"><span>${r.district}<small>${r.country}</small></span><b>${pct(r.share)}</b></li>`).join(''); $$('#top li').forEach(li => li.addEventListener('click', () => zoomTo(li.dataset.n))) }
   async function zoomTo(n) { const g = await load(), f = g.features.find(x => x.properties.name === n && x.properties['s' + year] !== undefined); if (!f) return; const b = new maplibregl.LngLatBounds(); const walk = c => typeof c[0] === 'number' ? b.extend(c) : c.forEach(walk); walk(f.geometry.coordinates); const c = map.cameraForBounds(b, { padding: { left: small() ? 40 : 480, right: 80, top: 130, bottom: 100 }, bearing: -10, maxZoom: 7.6 }); map.flyTo({ ...c, pitch: 48, duration: reduced ? 0 : 2400, essential: true }); point(f) }
-  function setYear(y) { year = y; $$('#yrs button').forEach(b => b.classList.toggle('on', b.dataset.y === y)); $('#acc-line').textContent = ACC.line[y]; $('#acc-what').textContent = ACC.what[y]; $('#dist').innerHTML = ''; list(); if (map.getLayer('d3')) { map.setFilter('d3', ['has', 's' + y]); map.setPaintProperty('d3', 'fill-extrusion-color', ['case', hot, '#ffd9c2', col()]); map.setPaintProperty('d3', 'fill-extrusion-height', height()) } }
+  function setYear(y) { year = y; $$('#yrs button').forEach(b => b.classList.toggle('on', b.dataset.y === y)); $('#acc-line').textContent = ACC.line[y]; $('#acc-what').textContent = ACC.what[y]; $('#dist').innerHTML = ''; list(); if (!webgl) map.year(y); if (map.getLayer('d3')) { map.setFilter('d3', ['has', 's' + y]); map.setPaintProperty('d3', 'fill-extrusion-color', ['case', hot, '#ffd9c2', col()]); map.setPaintProperty('d3', 'fill-extrusion-height', height()) } }
   const flat = on => { map.setPaintProperty('d3', 'fill-extrusion-opacity', on ? 0 : .93); map.setLayoutProperty('d3', 'visibility', on ? 'none' : 'visible'); map.setPaintProperty('s2', 'raster-brightness-max', on ? .72 : ['interpolate', ['linear'], ['zoom'], 2, .5, 5, .33, 10, .5]); map.setPaintProperty('s2', 'raster-saturation', on ? -.15 : ['interpolate', ['linear'], ['zoom'], 4, -.55, 9, -.3]) }
-  function layers() { CASES.forEach(c => { if (c.corners && map.getLayer(c.key + '_farm')) ['farm', 'green'].forEach(k => map.setPaintProperty(c.key + '_' + k, 'raster-opacity', cur === c.key && view === k ? .86 : 0)) }) }
+  function layers() { if (!webgl) { const c = CASES.find(c => c.key === cur); map.picture(c && c.corners ? `cases/${c.key}_${view}.png` : null) } CASES.forEach(c => { if (c.corners && map.getLayer(c.key + '_farm')) ['farm', 'green'].forEach(k => map.setPaintProperty(c.key + '_' + k, 'raster-opacity', cur === c.key && view === k ? .86 : 0)) }) }
   const marks = on => $$('.mk').forEach(m => { m.dataset.off = on ? '0' : '1'; m.style.display = on ? '' : 'none' })
   function tab(t) { $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); $('#t-acct').hidden = t !== 'acct'; $('#t-case').hidden = t !== 'case'; if (t === 'acct' && cur) close() }
   function cases() { $('#case').innerHTML = '<p class="m">Places documented in public reports, conflict areas in 1 km cells. Switch between what a greenness index sees and what Outfield sees.</p><ul class="cases">' + CASES.map(c => `<li data-k="${c.key}"><b>${c.title}</b><span>${c.big} ${c.bigl}</span></li>`).join('') + '</ul>'; $$('.cases li').forEach(li => li.addEventListener('click', () => openCase(li.dataset.k))) }
@@ -181,7 +222,7 @@ function explorer() {
     tab('case'); const c = CASES.find(x => x.key === key); cur = key; view = c.corners ? 'green' : 'farm'; marks(!c.corners); flat(!!c.corners); layers()
     map.getSource('rings').setData(collection(c.rings ? [3, 10].map(km => feature('LineString', circle(...c.center, km))) : []))
     const base = c.base ? `${c.base[0]}-${c.base[c.base.length - 1]}` : ''
-    $('#case').innerHTML = `<button class="back">← All cases</button><h3>${c.title}</h3><div class="m">Season ${c.season}${base ? ', against ' + base : ''}</div><div class="big">${c.big}</div><div class="bigl">${c.bigl}</div>${c.corners ? '<div class="sg" id="views"><button data-v="green" class="on">Greenness</button><button data-v="farm">Outfield</button></div><div id="lg"></div>' : ''}<p>${c.text}</p>${c.rings ? '<p class="m">Dashed circles: 3 km and 10 km from the town centre.</p>' : ''}`
+    $('#case').innerHTML = `<button class="back">← All cases</button><h3>${c.title}</h3><div class="m">Season ${c.season}${base ? ', against ' + base : ''}</div><div class="big">${c.big}</div><div class="bigl">${c.bigl}</div>${c.corners ? '<div class="sg" id="views"><button data-v="green" class="on">Greenness</button><button data-v="farm">Outfield</button></div><div id="lg"></div>' : ''}<p>${c.text}</p>${c.rings && webgl ? '<p class="m">Dashed circles: 3 km and 10 km from the town centre.</p>' : ''}`
     $('#case .back').addEventListener('click', close); legend(c, base); $('#pane').scrollTop = 0
     const sw = v => { view = v; $$('#views button').forEach(x => x.classList.toggle('on', x.dataset.v === v)); layers(); legend(c, base) }
     $$('#views button').forEach(b => b.addEventListener('click', () => { clearTimeout(auto); sw(b.dataset.v) }))

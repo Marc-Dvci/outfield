@@ -1,5 +1,5 @@
 // Outfield, main page: the hero pair, the towns, the season, the charts and the explorer.
-import { baseStyle, DATES, reduced, ease, webgl, softWave, circle, feature, collection } from './lib/geo.js?v=56c7beee'
+import { baseStyle, DATES, reduced, ease, webgl, softWave, circle, feature, collection } from './lib/geo.js?v=708a51e4'
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)]
 const D = JSON.parse($('#data').textContent)
@@ -225,5 +225,5 @@ function explorer() {
   cases(); tab('acct'); setYear('25'); Object.assign(window, { openCase, setYear, tab, zoomTo, closeCase: close })
 }
 seen($('#explore'), explorer, '35% 0px')
-{ const v = $('#field video'); if (v) seen($('#field'), () => { v.src = v.dataset.src; if (!reduced) v.play().catch(() => 0) }, '60% 0px') }
+{ const v = $('#field video'); if (v) seen($('#field'), () => { v.src = innerWidth * devicePixelRatio > 1700 && v.canPlayType('video/mp4; codecs="av01.0.13M.08"') ? v.dataset.wide : v.dataset.src; if (!reduced) v.play().catch(() => 0) }, '60% 0px') }
 window.READY = true

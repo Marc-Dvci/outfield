@@ -1,6 +1,6 @@
 // Outfield, Field view: every village and every field of a country, before and now.
-import { FlatMap } from '../lib/flat.js?v=56c7beee'
-import { webgl, grab, baseStyle, Columns, Wave, Gate, Pack, packProtocol, unlock, decrypt, inflate, circle, feature, collection, DATES, LOSS, reduced, ease } from '../lib/geo.js?v=56c7beee'
+import { FlatMap } from '../lib/flat.js?v=708a51e4'
+import { webgl, grab, baseStyle, Columns, Wave, Gate, Pack, packProtocol, unlock, decrypt, inflate, circle, feature, collection, DATES, LOSS, reduced, ease } from '../lib/geo.js?v=708a51e4'
 
 const $ = id => document.getElementById(id), B = document.body
 const D = 'data/'
